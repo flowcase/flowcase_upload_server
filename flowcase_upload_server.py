@@ -28,6 +28,8 @@ def upload():
 				else:
 					if user_pass_as_text != args.auth_token:
 						return make_response(('Access Denied!', 403))
+		else:
+			return make_response(('Authorization Header missing or invalid', 403))
 	else:
 		return make_response(('Authorization Header missing or invalid', 403))
 
